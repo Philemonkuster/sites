@@ -44,7 +44,9 @@ c = cfg
 tel = c.get("phone_tel")
 has_hours = bool(c.get("slots"))
 status = '<span class="status" data-status>Horaires</span>' if has_hours else ""
-maps = f'https://www.google.com/maps/dir/?api=1&amp;destination={c["lat"]},{c["lng"]}'
+import urllib.parse as _u
+MAPQ = _u.quote(c["map_q"]) if c.get("map_q") else f'{c["lat"]},{c["lng"]}'
+maps = f'https://www.google.com/maps/dir/?api=1&amp;destination={MAPQ}'
 cta = c["cta"]  # {label, href, short}
 cta_ext = ' target="_blank" rel="noopener"' if cta["href"].startswith("http") else ""
 
@@ -393,7 +395,7 @@ page = f'''<!doctype html>
         </div>
         <div class="map reveal">
           <iframe title="Plan d'accès à {e(c["name"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q={c["lat"]},{c["lng"]}&amp;z=16&amp;output=embed"></iframe>
+            src="https://maps.google.com/maps?q={MAPQ}&amp;z=16&amp;output=embed"></iframe>
         </div>
       </div>
     </div>
