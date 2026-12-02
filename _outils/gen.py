@@ -127,6 +127,7 @@ if tel:
     contact_lines.append(f'            <a class="tel" href="tel:{tel}">{e(c["phone"])}</a>')
 for line in inf.get("contact_extra", []):
     contact_lines.append(f'            {line}')
+contact_block = ("          <h3>Contact</h3>\n          <div class=\"contact-lines\">\n" + chr(10).join(contact_lines) + "\n          </div>") if contact_lines else ""
 socials = c.get("socials", [])
 socials_html = ""
 if socials:
@@ -387,10 +388,7 @@ page = f'''<!doctype html>
         <div class="reveal">
           <h3>Adresse</h3>
           <address>{c["address_html"]}</address>
-          <h3>Contact</h3>
-          <div class="contact-lines">
-{chr(10).join(contact_lines)}
-          </div>{socials_html}
+{contact_block}{socials_html}
           <a class="btn btn-line" href="{maps}" target="_blank" rel="noopener">Itinéraire</a>
         </div>
         <div class="map reveal">
