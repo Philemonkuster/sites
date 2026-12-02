@@ -29,7 +29,7 @@ const MENU = {
   ],
 };
 // Photo de chaque élément de la carte (assets/img/<nom>.webp)
-const PHOTOS = {"Burger maison & frites": "burger", "Salades composées": "salade", "Plat du jour": "assiette", "Desserts maison": "desserts", "À emporter": "cheeseburger", "Café & petit-déjeuner": "cafe", "Bières pression": "pinte", "Cocktails": "cocktails", "Softs & sirops": "softs", "Retransmissions sportives": "match", "Karaoké": "karaoke"};
+const PHOTOS = {"Burger maison & frites": "burger", "Salades composées": "salade", "Plat du jour": "assiette", "Assiette de fromages": "fromages", "Desserts maison": "desserts", "À emporter": "cheeseburger", "Café & petit-déjeuner": "cafe", "Bières pression": "pinte", "Vins de Provence": "vins", "Cocktails": "cocktails", "Softs & sirops": "softs", "Retransmissions sportives": "match", "Soirées DJ": "dj", "Karaoké": "karaoke", "Privatisation & groupes": "groupe"};
 const ICONS = {
   table: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/>',
   bar: '<path d="M6 3h12l-1 8a5 5 0 0 1-10 0z"/><path d="M12 16v5M8 21h8"/>',
