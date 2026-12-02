@@ -432,6 +432,7 @@ js = js.replace("// Le Bailli · interactions", f"// {c['name']} · interactions
 a = js.index("const MENU = {"); b = js.index("const ALL = ")
 menu = "const MENU = " + json.dumps(carte["items"], ensure_ascii=False, indent=2) + ";\n"
 menu += "const PHOTOS = " + json.dumps(carte.get("photos", {}), ensure_ascii=False) + ";\n"
+menu += "const LINKS = " + json.dumps(carte.get("links", {}), ensure_ascii=False) + ";\n"
 menu += "const ICONS = " + json.dumps(carte.get("icons", {}), ensure_ascii=False) + ";\n"
 menu += "const CAT_LABEL = " + json.dumps({t["id"]: t["label"] for t in carte["tabs"]}, ensure_ascii=False) + ";\n"
 js = js[:a] + menu + js[b:]
@@ -440,6 +441,10 @@ assert old_li in js, "li anchor"
 js = js.replace(old_li, '<li style="--i:${i}"${PHOTOS[name] || ICONS[cat] ? "" : " class=\\"no-ph\\""}>\n      ${PHOTOS[name] ?')
 js = js.replace(': `<span class="pz-ph pz-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[cat] || ""}</svg></span>`}',
                 ': (ICONS[cat] ? `<span class="pz-ph pz-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[cat]}</svg></span>` : "")}')
+old_p = '${highlight(desc, q)}</p>'
+assert old_p in js, "desc anchor"
+js = js.replace(old_p, old_p + '${LINKS[name] ? `<a class="buy" href="${LINKS[name]}" target="_blank" rel="noopener">${esc(carte_buy)}</a>` : ""}'.replace("carte_buy", "BUY_LABEL"))
+js = js.replace("const ICONS = ", "const BUY_LABEL = " + json.dumps(carte.get("buy_label", "Commander")) + ";\nconst ICONS = ", 1)
 js = re.sub(r'let current = "[^"]*";', f'let current = "{carte["tabs"][0]["id"]}";', js)
 a = js.index("// ---------- Ouvert / fermé"); b = js.index("const fmt = m =>")
 slots = c.get("slots") or {str(i): [] for i in range(7)}
@@ -465,7 +470,7 @@ for old, new in [("#F5F1E8", L["bg"]), ("#1C2B22", L["ink"]), ("#2F6A50", L["acc
 css = css.replace("/* ---------- Ajustements Le Bailli ---------- */", "/* ---------- Ajustements ---------- */")
 if not c.get("h1_upper", False):
     css += "\n.hero h1 { text-transform: none; letter-spacing: -.01em; }\n.brand span, .footer .brand-foot { text-transform: none; letter-spacing: .02em; }\n"
-css += "\n.menu li.no-ph { grid-template-columns: 1fr; }\n"
+css += "\n.menu li.no-ph { grid-template-columns: 1fr; }\n.buy { display: inline-block; margin-top: 6px; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }\n"
 css += c.get("css_extra", "")
 open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8").write(css)
 
