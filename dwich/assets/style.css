@@ -553,5 +553,6 @@ body { background-image: none; }
 @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.1fr; } .hero-visual { width: 100%; } }
 
 .menu li.no-ph { grid-template-columns: 1fr; }
+.buy { display: inline-block; margin-top: 6px; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
 .h2, .hero h1, .dish-card h3, .menu h4, .geste-steps h3, .infos h3 { font-weight: 400; }
 .h2 em, .hero h1 em { font-style: normal; }

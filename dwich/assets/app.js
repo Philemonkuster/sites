@@ -64,6 +64,8 @@ const MENU = {
   ]
 };
 const PHOTOS = {"Baguette garnie": "baguette-planche", "Bagels": "bagel", "Sandwich saumon": "saumon", "Sandwich crevettes": "crevettes", "Sandwich viande": "roast-beef", "Paninis": "panini", "Bagel poulet": "bagel-poulet", "Formule déjeuner": "formule", "Café": "cafe-bagel"};
+const LINKS = {};
+const BUY_LABEL = "Commander";
 const ICONS = {};
 const CAT_LABEL = {"sandwichs": "Sandwichs", "chauds": "Chauds", "plus": "Et aussi"};
 const ALL = Object.entries(MENU).flatMap(([cat, items]) => items.map(p => [...p, cat]));
@@ -94,7 +96,7 @@ function renderMenu() {
           <h4>${highlight(name, q)}</h4>
           <span class="price">${esc(tag)}</span>
         </div>
-        <p>${q ? `<span class="base">${CAT_LABEL[cat]} · </span>` : ""}${highlight(desc, q)}</p>
+        <p>${q ? `<span class="base">${CAT_LABEL[cat]} · </span>` : ""}${highlight(desc, q)}</p>${LINKS[name] ? `<a class="buy" href="${LINKS[name]}" target="_blank" rel="noopener">${esc(BUY_LABEL)}</a>` : ""}
       </div>
     </li>`;
   }).join("");
